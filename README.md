@@ -112,6 +112,21 @@ specpulse init --ai openai
 # Or: /sp-execute (for next task), /sp-execute T001 (specific task)
 ```
 
+### Using OpenAI (GPT)
+
+- Initialize with OpenAI as the provider:
+  - `specpulse init my-project --ai openai`
+- In your OpenAI/GPT client (that can read `.openai/commands`):
+  - `/sp-pulse checkout-flow`
+  - `/sp-spec create secure guest checkout with Stripe`
+  - `/sp-plan generate`
+  - `/sp-task breakdown`
+  - `/sp-execute all`
+
+Notes:
+- The `.openai/commands/*.md` files provide the prompts; scripts run from `scripts/`.
+- Keep edits in `specs/`, `plans/`, `tasks/`, and `memory/` (do not modify `templates/` or `scripts/`).
+
 ### Step 4: Validate & Ship
 
 ```bash
