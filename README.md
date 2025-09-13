@@ -47,6 +47,7 @@ pip install specpulse --upgrade
 - Python 3.11 or higher
 - Git (optional, for version control features)
 - Claude or Gemini CLI (for AI integration)
+- OpenAI (GPT) client or IDE that can use `.openai/commands` prompts
 
 **Cross-Platform Support:**
 - **Windows**: Requires Git Bash or WSL
@@ -75,6 +76,9 @@ specpulse init --ai claude
 
 # For Gemini projects
 specpulse init --ai gemini
+
+# For OpenAI (GPT) projects
+specpulse init --ai openai
 ```
 
 ### Step 3: Start Building (Inside AI)
@@ -271,12 +275,14 @@ Claude and Gemini use slash commands that accept arguments via `$ARGUMENTS`:
   - `memory/` - Project context and decisions
 - **Workflow**: Templates are COPIED to working directories, never modified directly
 
-**Claude vs Gemini:**
+**Claude vs OpenAI vs Gemini:**
 - **Claude**: Uses Markdown command files (`.claude/commands/*.md`) with YAML frontmatter
   - Arguments passed via `$ARGUMENTS` variable to shell scripts
+- **OpenAI (GPT)**: Uses Markdown command files (`.openai/commands/*.md`)
+  - Arguments parsed from the slash command text in prompts; scripts are invoked the same
 - **Gemini**: Uses TOML command files (`.gemini/commands/*.toml`) with simple format
   - Arguments handled via `{{args}}` placeholder in prompts
-- Both support arguments and work the same way from user perspective
+- All providers support arguments and work the same way from the user perspective
 
 **Command Arguments:**
 - Commands can accept arguments: `/command arg1 arg2`
