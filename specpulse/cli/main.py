@@ -65,6 +65,8 @@ class SpecPulseCLI:
             ".claude/commands",
             ".gemini",
             ".gemini/commands",
+            ".openai",
+            ".openai/commands",
             "memory",
             "specs",
             "plans", 
@@ -276,7 +278,17 @@ class SpecPulseCLI:
                 dest_path = gemini_commands_dir / command_file.name
                 shutil.copy2(command_file, dest_path)
                 commands_copied += 1
-        
+
+        # Copy OpenAI commands (.md format)
+        openai_commands_dir = project_path / ".openai" / "commands"
+        openai_resources_dir = resources_commands_dir / "openai"
+
+        if openai_resources_dir.exists():
+            for command_file in openai_resources_dir.glob("*.md"):
+                dest_path = openai_commands_dir / command_file.name
+                shutil.copy2(command_file, dest_path)
+                commands_copied += 1
+
         if commands_copied == 0:
             self.console.warning("No AI command files found in resources directory")
         else:

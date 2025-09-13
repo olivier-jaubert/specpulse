@@ -78,6 +78,7 @@ packages = [
     "specpulse.resources.commands",
     "specpulse.resources.commands.claude",
     "specpulse.resources.commands.gemini",
+    "specpulse.resources.commands.openai",
     "specpulse.resources.memory",
     "specpulse.resources.scripts",
     "specpulse.resources.templates",
@@ -94,6 +95,7 @@ specpulse = [
     "resources/scripts/*.sh",
     "resources/commands/claude/*.md",
     "resources/commands/gemini/*.toml",
+    "resources/commands/openai/*.md",
 ]
 
 [tool.black]
